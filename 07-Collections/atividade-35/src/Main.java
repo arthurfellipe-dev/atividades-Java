@@ -1,4 +1,12 @@
 void main() {
+
+    class LivroById implements Comparator<Produto>{
+        @Override
+        public int compare(Produto o1, Produto o2) {
+           return Integer.compare(o1.getValor(), o2.getValor());
+        }
+    }
+
     List<Livro> livros = Arrays.asList(
        new Livro(1,"Memorias do Subsolo","Fiodor",12),
        new Livro(2,"Noites Brancas","Fiodor",32),
@@ -13,14 +21,14 @@ void main() {
 
     Collections.sort(livros);
 
-    System.out.println("===Ordenado===");
+    System.out.println("===Por Titulo===");
     for(Livro livro : livros) {
         System.out.println(livro);
     }
 
-    Collections.reverse(livros);
+    livros.sort(new LivroById());
 
-    System.out.println("===Reverso===");
+    System.out.println("===Por Valor===");
     for(Livro livro : livros) {
         System.out.println(livro);
     }

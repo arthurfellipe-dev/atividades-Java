@@ -13,36 +13,15 @@ public class Livro implements Produto {
         this.valor = valor;
     }
 
-    public Livro() {
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public int getId() {
-        return id;
-    }
-
     public void setId(int id) {
         if(id >= 1)
             this.id = id;
     }
 
-    public String getAutor() {
-        return autor;
-    }
 
-    public void setAutor(String autor) {
-        this.autor = autor;
-    }
-
-    public void setValor(int valor) {
-        this.valor = valor;
+    @Override
+    public String getTitulo() {
+        return titulo;
     }
 
     @Override
@@ -52,7 +31,7 @@ public class Livro implements Produto {
 
     @Override
     public int compareTo(Produto o) {
-        return this.valor - o.getValor();
+        return this.titulo.compareTo(o.getTitulo());
     }
 
     @Override
